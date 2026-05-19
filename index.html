@@ -27,6 +27,10 @@
       --err-bg:      #fef2f2;
       --err-border:  #fecaca;
       --err-fg:      #991b1b;
+      --match-bg:    #ecfdf5;
+      --match-border:#bbf7d0;
+      --mismatch-bg: #fef2f2;
+      --mismatch-border:#fecaca;
       --shadow:      0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
       --radius:      10px;
     }
@@ -54,6 +58,10 @@
         --err-bg:      #2d0d0d;
         --err-border:  #7f1d1d;
         --err-fg:      #fca5a5;
+        --match-bg:    #052e16;
+        --match-border:#166534;
+        --mismatch-bg: #2d0d0d;
+        --mismatch-border:#7f1d1d;
         --shadow:      0 1px 3px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.2);
       }
     }
@@ -69,27 +77,44 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
+    .container { max-width: 680px; margin: 0 auto; }
+
+    /* Header */
+    .header { margin-bottom: 32px; }
+    .header h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .header p  { font-size: 0.875rem; color: var(--text-2); }
+
+    /* Mode tabs */
+    .tabs {
+      display: flex;
+      gap: 2px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      margin-bottom: 20px;
+      width: fit-content;
     }
 
-    .header {
-      margin-bottom: 40px;
-    }
-
-    .header h1 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
-    }
-
-    .header p {
-      font-size: 0.875rem;
+    .tab {
+      padding: 6px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: transparent;
       color: var(--text-2);
+      transition: background 0.15s, color 0.15s;
     }
 
+    .tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    /* Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -97,6 +122,15 @@
       box-shadow: var(--shadow);
       padding: 20px;
       margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+      margin-bottom: 14px;
     }
 
     .field-label {
@@ -108,10 +142,7 @@
       letter-spacing: 0.02em;
     }
 
-    .url-row {
-      display: flex;
-      gap: 8px;
-    }
+    .url-row { display: flex; gap: 8px; }
 
     input[type="url"] {
       flex: 1;
@@ -137,16 +168,13 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 16px 0;
+      margin: 14px 0;
       font-size: 0.75rem;
       color: var(--text-3);
     }
 
     .divider::before, .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
+      content: ""; flex: 1; height: 1px; background: var(--border);
     }
 
     .file-label {
@@ -154,7 +182,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 9px 16px;
       background: var(--surface-2);
       border: 1px dashed var(--border);
       border-radius: 7px;
@@ -165,21 +193,13 @@
       width: 100%;
     }
 
-    .file-label:hover {
-      background: var(--copy-hover);
-      border-color: var(--accent);
-      color: var(--text);
-    }
+    .file-label:hover { background: var(--copy-hover); border-color: var(--accent); color: var(--text); }
 
-    #file-input { display: none; }
+    .file-loaded { border-color: var(--tag-ok-fg); color: var(--tag-ok-fg); }
 
-    #file-name {
-      font-size: 0.75rem;
-      color: var(--text-2);
-      margin-top: 8px;
-      min-height: 1em;
-    }
+    input[type="file"] { display: none; }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -205,45 +225,15 @@
       font-size: 0.75rem;
       padding: 5px 11px;
       border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
     }
 
     .btn-copy:hover { background: var(--copy-hover); color: var(--text); }
     .btn-copy.copied { background: var(--copied-bg); color: var(--copied-fg); }
-
-    .error {
-      background: var(--err-bg);
-      border: 1px solid var(--err-border);
-      color: var(--err-fg);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      font-size: 0.875rem;
-      margin-bottom: 12px;
-    }
-
-    #results { display: none; }
-
-    .results-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .results-meta h2 {
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
-
-    .results-meta-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .results-meta span {
-      font-size: 0.75rem;
-      color: var(--text-3);
-    }
 
     .btn-copy-all {
       background: var(--accent);
@@ -260,6 +250,43 @@
 
     .btn-copy-all:hover { background: var(--accent-hover); }
     .btn-copy-all.copied { background: var(--copied-bg); color: var(--copied-fg); }
+
+    .compare-btn-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    /* Error */
+    .error {
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-fg);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.875rem;
+      margin-bottom: 12px;
+    }
+
+    /* Extract results */
+    #results { display: none; }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .results-meta h2 { font-size: 0.875rem; font-weight: 600; }
+
+    .results-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .results-meta span { font-size: 0.75rem; color: var(--text-3); }
 
     .chunk {
       background: var(--surface);
@@ -278,11 +305,7 @@
       border-bottom: 1px solid var(--border-soft);
     }
 
-    .chunk-label {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--text-2);
-    }
+    .chunk-label { font-size: 0.75rem; font-weight: 500; color: var(--text-2); }
 
     .title-entry {
       padding: 11px 14px;
@@ -291,26 +314,11 @@
 
     .title-entry:last-child { border-bottom: none; }
 
-    .title-text {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.45;
-      margin-bottom: 5px;
-    }
+    .title-text { font-size: 0.875rem; font-weight: 500; color: var(--text); line-height: 1.45; margin-bottom: 5px; }
 
-    .title-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .title-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .meta-item {
-      font-size: 0.7rem;
-      color: var(--text-3);
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    }
+    .meta-item { font-size: 0.7rem; color: var(--text-3); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 
     .tag {
       display: inline-block;
@@ -325,7 +333,6 @@
     .tag-deleted { background: var(--tag-del-bg); color: var(--tag-del-fg); }
 
     .json-block { background: var(--surface-2); border-top: 1px solid var(--border-soft); }
-
     .json-block-inner { padding: 12px 14px; }
 
     .json-block-label {
@@ -350,6 +357,86 @@
       line-height: 1.65;
       overflow: hidden;
     }
+
+    /* Compare results */
+    #cmp-results { display: none; }
+
+    .cmp-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cmp-summary-item { font-size: 0.8rem; color: var(--text-2); }
+    .cmp-summary-item strong { font-size: 1rem; font-weight: 600; color: var(--text); margin-right: 4px; }
+    .cmp-summary-item.ok strong { color: var(--tag-ok-fg); }
+    .cmp-summary-item.bad strong { color: var(--tag-del-fg); }
+
+    .cmp-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .cmp-header-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr 60px;
+      gap: 0;
+      padding: 8px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-3);
+    }
+
+    .cmp-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr 60px;
+      gap: 0;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      line-height: 1.4;
+      align-items: start;
+    }
+
+    .cmp-row:last-child { border-bottom: none; }
+    .cmp-row.match    { background: var(--match-bg); }
+    .cmp-row.mismatch { background: var(--mismatch-bg); }
+
+    .cmp-idx { color: var(--text-3); font-size: 0.7rem; padding-top: 1px; }
+
+    .cmp-cell { padding-right: 12px; }
+    .cmp-cell .scene-title { font-weight: 500; color: var(--text); margin-bottom: 2px; }
+    .cmp-cell .scene-layout {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.7rem;
+      color: var(--text-2);
+    }
+    .cmp-cell .scene-layout.diff { color: var(--tag-del-fg); font-weight: 600; }
+
+    .cmp-status { font-size: 0.68rem; font-weight: 600; padding-top: 2px; }
+    .cmp-status.ok  { color: var(--tag-ok-fg); }
+    .cmp-status.bad { color: var(--tag-del-fg); }
+
+    .cmp-only {
+      grid-column: 2 / 4;
+      font-size: 0.75rem;
+      color: var(--text-3);
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
@@ -357,55 +444,121 @@
 
     <div class="header">
       <h1>content.json Title Extractor</h1>
-      <p>Extract all title elements from a OneTake content.json file.</p>
+      <p>Extract title elements, or compare scene layouts between two files.</p>
     </div>
 
-    <div class="card">
-      <label class="field-label" for="json-url">JSON URL</label>
-      <div class="url-row">
-        <input type="url" id="json-url" placeholder="https://watch.onetake.ai/…/content.json" />
-        <button class="btn btn-primary" id="btn-fetch">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9"/><polyline points="21 3 21 9 15 9"/></svg>
-          Fetch
+    <!-- Mode tabs -->
+    <div class="tabs">
+      <button class="tab active" id="tab-extract">Extract</button>
+      <button class="tab" id="tab-compare">Compare</button>
+    </div>
+
+    <!-- ── EXTRACT MODE ── -->
+    <div id="mode-extract">
+      <div class="card">
+        <label class="field-label" for="json-url">JSON URL</label>
+        <div class="url-row">
+          <input type="url" id="json-url" placeholder="https://watch.onetake.ai/…/content.json" />
+          <button class="btn btn-primary" id="btn-fetch">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9"/><polyline points="21 3 21 9 15 9"/></svg>
+            Fetch
+          </button>
+        </div>
+        <div class="divider">or</div>
+        <label class="field-label">Upload file</label>
+        <label class="file-label" for="file-input" id="file-label-extract">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span id="file-label-text">Choose a .json file</span>
+        </label>
+        <input type="file" id="file-input" accept=".json,application/json" />
+      </div>
+
+      <div id="error-box" class="error" style="display:none;"></div>
+
+      <div id="results">
+        <div class="results-meta">
+          <h2>Title elements</h2>
+          <div class="results-meta-right">
+            <span id="results-count"></span>
+            <button class="btn-copy-all" id="btn-copy-all">Copy all with prompt</button>
+          </div>
+        </div>
+        <div id="chunks"></div>
+      </div>
+    </div>
+
+    <!-- ── COMPARE MODE ── -->
+    <div id="mode-compare" style="display:none;">
+      <div class="card">
+        <div class="card-title">File A — Original</div>
+        <label class="field-label" for="cmp-url-a">JSON URL</label>
+        <div class="url-row">
+          <input type="url" id="cmp-url-a" placeholder="https://watch.onetake.ai/…/content.json" />
+          <button class="btn btn-primary" id="btn-fetch-a">Fetch</button>
+        </div>
+        <div class="divider">or</div>
+        <label class="file-label" for="cmp-file-a" id="cmp-file-label-a">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span id="cmp-file-label-text-a">Choose a .json file</span>
+        </label>
+        <input type="file" id="cmp-file-a" accept=".json,application/json" />
+      </div>
+
+      <div class="card">
+        <div class="card-title">File B — Translation</div>
+        <label class="field-label" for="cmp-url-b">JSON URL</label>
+        <div class="url-row">
+          <input type="url" id="cmp-url-b" placeholder="https://watch.onetake.ai/…/content.json" />
+          <button class="btn btn-primary" id="btn-fetch-b">Fetch</button>
+        </div>
+        <div class="divider">or</div>
+        <label class="file-label" for="cmp-file-b" id="cmp-file-label-b">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span id="cmp-file-label-text-b">Choose a .json file</span>
+        </label>
+        <input type="file" id="cmp-file-b" accept=".json,application/json" />
+      </div>
+
+      <div class="compare-btn-row">
+        <button class="btn btn-primary" id="btn-compare" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4"/><path d="M15 3h4a2 2 0 0 1 2 2v4"/><path d="M9 21H5a2 2 0 0 1-2-2v-4"/><path d="M15 21h4a2 2 0 0 0 2-2v-4"/></svg>
+          Compare layouts
         </button>
       </div>
 
-      <div class="divider">or</div>
+      <div id="cmp-error-box" class="error" style="display:none;"></div>
 
-      <label class="field-label">Upload file</label>
-      <label class="file-label" for="file-input">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        Choose a .json file
-      </label>
-      <input type="file" id="file-input" accept=".json,application/json" />
-      <div id="file-name"></div>
-    </div>
-
-    <div id="error-box" class="error" style="display:none;"></div>
-
-    <div id="results">
-      <div class="results-meta">
-        <h2>Title elements</h2>
-        <div class="results-meta-right">
-          <span id="results-count"></span>
-          <button class="btn-copy-all" id="btn-copy-all">Copy all with prompt</button>
-        </div>
-      </div>
-      <div id="chunks"></div>
+      <div id="cmp-results"></div>
     </div>
 
   </div>
 
   <script>
-    const urlInput    = document.getElementById('json-url');
-    const btnFetch    = document.getElementById('btn-fetch');
-    const fileInput   = document.getElementById('file-input');
-    const fileNameEl  = document.getElementById('file-name');
-    const errorBox    = document.getElementById('error-box');
-    const resultsEl   = document.getElementById('results');
-    const countEl     = document.getElementById('results-count');
-    const chunksEl    = document.getElementById('chunks');
-    const btnCopyAll  = document.getElementById('btn-copy-all');
+    /* ── Mode switching ── */
+    const tabExtract  = document.getElementById('tab-extract');
+    const tabCompare  = document.getElementById('tab-compare');
+    const modeExtract = document.getElementById('mode-extract');
+    const modeCompare = document.getElementById('mode-compare');
+
+    tabExtract.addEventListener('click', () => {
+      tabExtract.classList.add('active'); tabCompare.classList.remove('active');
+      modeExtract.style.display = ''; modeCompare.style.display = 'none';
+    });
+    tabCompare.addEventListener('click', () => {
+      tabCompare.classList.add('active'); tabExtract.classList.remove('active');
+      modeCompare.style.display = ''; modeExtract.style.display = 'none';
+    });
+
+    /* ── EXTRACT MODE ── */
+    const urlInput   = document.getElementById('json-url');
+    const btnFetch   = document.getElementById('btn-fetch');
+    const fileInput  = document.getElementById('file-input');
+    const fileLabelText = document.getElementById('file-label-text');
+    const errorBox   = document.getElementById('error-box');
+    const resultsEl  = document.getElementById('results');
+    const countEl    = document.getElementById('results-count');
+    const chunksEl   = document.getElementById('chunks');
+    const btnCopyAll = document.getElementById('btn-copy-all');
 
     const COPY_ALL_PROMPT =
       `The list below is extracted from the original video. For the translated project, we want it to have the same scene layout throughout the video. We want to change the scene layouts (not the text) for the scenes of equivalent titles (not ID), and to do it 10 scenes at a time, not all at once.\n\n`;
@@ -421,17 +574,14 @@
       navigator.clipboard.writeText(text).then(() => {
         btnCopyAll.textContent = 'Copied!';
         btnCopyAll.classList.add('copied');
-        setTimeout(() => {
-          btnCopyAll.textContent = 'Copy all with prompt';
-          btnCopyAll.classList.remove('copied');
-        }, 1800);
+        setTimeout(() => { btnCopyAll.textContent = 'Copy all with prompt'; btnCopyAll.classList.remove('copied'); }, 1800);
       });
     });
 
     btnFetch.addEventListener('click', () => {
       const url = urlInput.value.trim();
-      if (!url) return showError('Please enter a URL.');
-      fetchUrl(url);
+      if (!url) return showError('Please enter a URL.', errorBox);
+      loadURL(url, data => { processExtract(data); }, errorBox, btnFetch);
     });
 
     urlInput.addEventListener('keydown', e => { if (e.key === 'Enter') btnFetch.click(); });
@@ -439,50 +589,18 @@
     fileInput.addEventListener('change', () => {
       const file = fileInput.files[0];
       if (!file) return;
-      fileNameEl.textContent = file.name;
-      const reader = new FileReader();
-      reader.onload = e => processJSON(e.target.result);
-      reader.onerror = () => showError('Could not read the file.');
-      reader.readAsText(file);
+      fileLabelText.textContent = file.name;
+      readFile(file, data => processExtract(data), errorBox);
     });
 
-    function fetchUrl(url) {
-      btnFetch.disabled = true;
-      btnFetch.textContent = 'Fetching…';
-      hideError();
-      fetch(url)
-        .then(r => {
-          if (!r.ok) throw new Error(`HTTP ${r.status} ${r.statusText}`);
-          return r.text();
-        })
-        .then(text => processJSON(text))
-        .catch(err => showError(`Failed to fetch: ${err.message}`))
-        .finally(() => {
-          btnFetch.disabled = false;
-          btnFetch.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9"/><polyline points="21 3 21 9 15 9"/></svg> Fetch`;
-        });
+    function processExtract(data) {
+      hideError(errorBox);
+      const titles = extractTitles(data);
+      if (!titles) return showError('No title elements found in this JSON.', errorBox);
+      renderExtract(titles);
     }
 
-    function processJSON(text) {
-      hideError();
-      let data;
-      try { data = JSON.parse(text); }
-      catch (e) { return showError('Invalid JSON: ' + e.message); }
-
-      const items = Array.isArray(data) ? data : (data.content || []);
-      const titles = items
-        .filter(el => el.type === 'title')
-        .map(el => ({
-          content:   el.content   ?? '',
-          layout:    el.layout    ?? null,
-          isDeleted: el.isDeleted ?? false,
-        }));
-
-      if (titles.length === 0) return showError('No title elements found in this JSON.');
-      renderResults(titles);
-    }
-
-    function renderResults(titles) {
+    function renderExtract(titles) {
       allTitles = titles;
       chunksEl.innerHTML = '';
       countEl.textContent = `${titles.length} title${titles.length !== 1 ? 's' : ''} found`;
@@ -491,7 +609,6 @@
       const CHUNK = 10;
       const groups = [];
       for (let i = 0; i < titles.length; i += CHUNK) groups.push(titles.slice(i, i + CHUNK));
-
       const multi = groups.length > 1;
 
       groups.forEach((group, gi) => {
@@ -506,7 +623,7 @@
           ? `Titles ${gi * CHUNK + 1}–${gi * CHUNK + group.length}`
           : `${group.length} title${group.length !== 1 ? 's' : ''}`;
         const copyBtn = document.createElement('button');
-        copyBtn.className = 'btn btn-copy';
+        copyBtn.className = 'btn-copy';
         copyBtn.textContent = 'Copy JSON';
         header.appendChild(lbl);
         header.appendChild(copyBtn);
@@ -515,27 +632,22 @@
         group.forEach(t => {
           const entry = document.createElement('div');
           entry.className = 'title-entry';
-
-          const text = document.createElement('div');
-          text.className = 'title-text';
-          text.textContent = t.content;
-
+          const txt = document.createElement('div');
+          txt.className = 'title-text';
+          txt.textContent = t.content;
           const meta = document.createElement('div');
           meta.className = 'title-meta';
-
           if (t.layout) {
             const m = document.createElement('span');
             m.className = 'meta-item';
             m.textContent = t.layout;
             meta.appendChild(m);
           }
-
           const tag = document.createElement('span');
           tag.className = 'tag ' + (t.isDeleted ? 'tag-deleted' : 'tag-active');
           tag.textContent = t.isDeleted ? 'deleted' : 'active';
           meta.appendChild(tag);
-
-          entry.appendChild(text);
+          entry.appendChild(txt);
           entry.appendChild(meta);
           chunk.appendChild(entry);
         });
@@ -544,16 +656,16 @@
         jsonBlock.className = 'json-block';
         const inner = document.createElement('div');
         inner.className = 'json-block-inner';
-        const blockLabel = document.createElement('div');
-        blockLabel.className = 'json-block-label';
-        blockLabel.textContent = 'JSON output';
-        const plainText = buildJSON(group);
+        const blockLbl = document.createElement('div');
+        blockLbl.className = 'json-block-label';
+        blockLbl.textContent = 'JSON output';
+        const plainText = JSON.stringify(group.map(t => ({ content: t.content, layout: t.layout, isDeleted: t.isDeleted })), null, 2);
         const ta = document.createElement('textarea');
         ta.className = 'json-text';
         ta.readOnly = true;
         ta.value = plainText;
         ta.rows = plainText.split('\n').length;
-        inner.appendChild(blockLabel);
+        inner.appendChild(blockLbl);
         inner.appendChild(ta);
         jsonBlock.appendChild(inner);
         chunk.appendChild(jsonBlock);
@@ -562,36 +674,166 @@
           navigator.clipboard.writeText(plainText).then(() => {
             copyBtn.textContent = 'Copied!';
             copyBtn.classList.add('copied');
-            setTimeout(() => {
-              copyBtn.textContent = 'Copy JSON';
-              copyBtn.classList.remove('copied');
-            }, 1800);
-          }).catch(() => {
-            ta.select();
-            document.execCommand('copy');
-            copyBtn.textContent = 'Copied!';
-            setTimeout(() => copyBtn.textContent = 'Copy JSON', 1800);
-          });
+            setTimeout(() => { copyBtn.textContent = 'Copy JSON'; copyBtn.classList.remove('copied'); }, 1800);
+          }).catch(() => { ta.select(); document.execCommand('copy'); });
         });
 
         chunksEl.appendChild(chunk);
       });
     }
 
-    function buildJSON(group) {
-      return JSON.stringify(
-        group.map(t => ({ content: t.content, layout: t.layout, isDeleted: t.isDeleted })),
-        null, 2
-      );
+    /* ── COMPARE MODE ── */
+    const cmpErrorBox  = document.getElementById('cmp-error-box');
+    const cmpResultsEl = document.getElementById('cmp-results');
+    const btnCompare   = document.getElementById('btn-compare');
+
+    let cmpData = { a: null, b: null };
+
+    function setupCmpSource(urlInputId, fetchBtnId, fileInputId, fileLabelTextId, key) {
+      const urlEl  = document.getElementById(urlInputId);
+      const fetchEl= document.getElementById(fetchBtnId);
+      const fileEl = document.getElementById(fileInputId);
+      const lblEl  = document.getElementById(fileLabelTextId);
+
+      fetchEl.addEventListener('click', () => {
+        const url = urlEl.value.trim();
+        if (!url) return showError('Please enter a URL.', cmpErrorBox);
+        loadURL(url, data => { cmpData[key] = extractTitles(data); updateCompareBtn(); }, cmpErrorBox, fetchEl);
+      });
+
+      urlEl.addEventListener('keydown', e => { if (e.key === 'Enter') fetchEl.click(); });
+
+      fileEl.addEventListener('change', () => {
+        const file = fileEl.files[0];
+        if (!file) return;
+        lblEl.textContent = file.name;
+        readFile(file, data => { cmpData[key] = extractTitles(data); updateCompareBtn(); }, cmpErrorBox);
+      });
     }
 
-    function showError(msg) {
-      errorBox.textContent = msg;
-      errorBox.style.display = 'block';
+    setupCmpSource('cmp-url-a', 'btn-fetch-a', 'cmp-file-a', 'cmp-file-label-text-a', 'a');
+    setupCmpSource('cmp-url-b', 'btn-fetch-b', 'cmp-file-b', 'cmp-file-label-text-b', 'b');
+
+    function updateCompareBtn() {
+      btnCompare.disabled = !(cmpData.a && cmpData.b);
     }
 
-    function hideError() {
-      errorBox.style.display = 'none';
+    btnCompare.addEventListener('click', () => {
+      if (!cmpData.a || !cmpData.b) return;
+      hideError(cmpErrorBox);
+      renderCompare(cmpData.a, cmpData.b);
+    });
+
+    function renderCompare(a, b) {
+      cmpResultsEl.innerHTML = '';
+      cmpResultsEl.style.display = 'block';
+
+      const len = Math.max(a.length, b.length);
+      let matches = 0, mismatches = 0;
+
+      for (let i = 0; i < len; i++) {
+        const ta = a[i], tb = b[i];
+        if (!ta || !tb) continue;
+        ta.layout === tb.layout ? matches++ : mismatches++;
+      }
+      const onlyA = a.length > b.length ? a.length - b.length : 0;
+      const onlyB = b.length > a.length ? b.length - a.length : 0;
+
+      // Summary
+      const summary = document.createElement('div');
+      summary.className = 'cmp-summary';
+
+      const addStat = (val, label, cls) => {
+        const el = document.createElement('div');
+        el.className = `cmp-summary-item${cls ? ' ' + cls : ''}`;
+        el.innerHTML = `<strong>${val}</strong>${label}`;
+        summary.appendChild(el);
+      };
+
+      addStat(Math.min(a.length, b.length), ' scenes compared');
+      addStat(matches, ' matching layouts', matches === Math.min(a.length, b.length) ? 'ok' : '');
+      if (mismatches) addStat(mismatches, ' layout mismatches', 'bad');
+      if (onlyA) addStat(onlyA, ` extra in A`, 'bad');
+      if (onlyB) addStat(onlyB, ` extra in B`, 'bad');
+
+      cmpResultsEl.appendChild(summary);
+
+      // Table
+      const tableWrap = document.createElement('div');
+      tableWrap.className = 'cmp-table-wrap';
+
+      const headerRow = document.createElement('div');
+      headerRow.className = 'cmp-header-row';
+      headerRow.innerHTML = '<span>#</span><span>A — Original</span><span>B — Translation</span><span>Status</span>';
+      tableWrap.appendChild(headerRow);
+
+      for (let i = 0; i < len; i++) {
+        const ta = a[i], tb = b[i];
+        const row = document.createElement('div');
+
+        if (!ta) {
+          row.className = 'cmp-row mismatch';
+          row.innerHTML = `<span class="cmp-idx">${i + 1}</span><span class="cmp-only">— not present in A</span><span class="cmp-status bad">Only B</span>`;
+        } else if (!tb) {
+          row.className = 'cmp-row mismatch';
+          row.innerHTML = `<span class="cmp-idx">${i + 1}</span><span class="cmp-only">— not present in B</span><span></span><span class="cmp-status bad">Only A</span>`;
+        } else {
+          const match = ta.layout === tb.layout;
+          row.className = 'cmp-row ' + (match ? 'match' : 'mismatch');
+          row.innerHTML = `
+            <span class="cmp-idx">${i + 1}</span>
+            <div class="cmp-cell">
+              <div class="scene-title">${esc(ta.content)}</div>
+              <div class="scene-layout">${esc(ta.layout || '—')}</div>
+            </div>
+            <div class="cmp-cell">
+              <div class="scene-title">${esc(tb.content)}</div>
+              <div class="scene-layout${match ? '' : ' diff'}">${esc(tb.layout || '—')}</div>
+            </div>
+            <span class="cmp-status ${match ? 'ok' : 'bad'}">${match ? 'Match' : 'Mismatch'}</span>`;
+        }
+        tableWrap.appendChild(row);
+      }
+
+      cmpResultsEl.appendChild(tableWrap);
+    }
+
+    /* ── Shared helpers ── */
+    function extractTitles(data) {
+      const items = Array.isArray(data) ? data : (data.content || []);
+      const titles = items
+        .filter(el => el.type === 'title')
+        .map(el => ({ content: el.content ?? '', layout: el.layout ?? null, isDeleted: el.isDeleted ?? false }));
+      return titles.length ? titles : null;
+    }
+
+    function loadURL(url, onData, errEl, btn) {
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Fetching…';
+      hideError(errEl);
+      fetch(url)
+        .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+        .then(data => onData(data))
+        .catch(err => showError(`Failed to fetch: ${err.message}`, errEl))
+        .finally(() => { btn.disabled = false; btn.innerHTML = orig; });
+    }
+
+    function readFile(file, onData, errEl) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        try { onData(JSON.parse(e.target.result)); }
+        catch(err) { showError('Invalid JSON: ' + err.message, errEl); }
+      };
+      reader.onerror = () => showError('Could not read file.', errEl);
+      reader.readAsText(file);
+    }
+
+    function showError(msg, el) { el.textContent = msg; el.style.display = 'block'; }
+    function hideError(el) { el.style.display = 'none'; }
+
+    function esc(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     }
   </script>
 </body>
