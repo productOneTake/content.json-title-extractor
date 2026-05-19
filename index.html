@@ -449,7 +449,7 @@
         const ta = document.createElement('textarea');
         ta.className = 'plain-text';
         ta.readOnly = true;
-        ta.rows = group.length + 1;
+        ta.rows = group.length * 5 + 2;
         ta.value = plainText;
         plain.appendChild(ta);
         chunk.appendChild(plain);
@@ -477,12 +477,12 @@
     }
 
     function buildPlainText(group) {
-      return group.map(t => {
-        const parts = [t.content];
-        if (t.layout) parts.push(`layout: ${t.layout}`);
-        parts.push(`isDeleted: ${t.isDeleted}`);
-        return parts.join(' | ');
-      }).join('\n');
+      const objects = group.map(t => ({
+        content:   t.content,
+        layout:    t.layout,
+        isDeleted: t.isDeleted,
+      }));
+      return JSON.stringify(objects, null, 2);
     }
 
     function showError(msg) {
