@@ -2,11 +2,15 @@
 
 A lightweight single-page tool that reads a OneTake `content.json` file and extracts all **title elements** — showing only their `content`, `layout`, and `isDeleted` properties — in copyable groups.
 
+## Live tool
+
+[https://productonetake.github.io/content.json-title-extractor/](https://productonetake.github.io/content.json-title-extractor/)
+
 ## How to use
 
 ### 1. Open the tool
 
-Enable GitHub Pages on this repo (Settings → Pages → branch `claude/json-viewer-tool-hQjER`, folder `/root`) to get a live URL, or open `index.html` directly in any browser — no install or build step needed.
+Visit the live URL above, or open `index.html` directly in any browser — no install or build step needed.
 
 ### 2. Load a content.json
 
