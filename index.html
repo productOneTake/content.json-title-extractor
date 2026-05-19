@@ -234,10 +234,32 @@
       font-weight: 600;
     }
 
+    .results-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .results-meta span {
       font-size: 0.75rem;
       color: var(--text-3);
     }
+
+    .btn-copy-all {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-copy-all:hover { background: var(--accent-hover); }
+    .btn-copy-all.copied { background: var(--copied-bg); color: var(--copied-fg); }
 
     .chunk {
       background: var(--surface);
@@ -364,7 +386,10 @@
     <div id="results">
       <div class="results-meta">
         <h2>Title elements</h2>
-        <span id="results-count"></span>
+        <div class="results-meta-right">
+          <span id="results-count"></span>
+          <button class="btn-copy-all" id="btn-copy-all">Copy all with prompt</button>
+        </div>
       </div>
       <div id="chunks"></div>
     </div>
@@ -372,14 +397,36 @@
   </div>
 
   <script>
-    const urlInput   = document.getElementById('json-url');
-    const btnFetch   = document.getElementById('btn-fetch');
-    const fileInput  = document.getElementById('file-input');
-    const fileNameEl = document.getElementById('file-name');
-    const errorBox   = document.getElementById('error-box');
-    const resultsEl  = document.getElementById('results');
-    const countEl    = document.getElementById('results-count');
-    const chunksEl   = document.getElementById('chunks');
+    const urlInput    = document.getElementById('json-url');
+    const btnFetch    = document.getElementById('btn-fetch');
+    const fileInput   = document.getElementById('file-input');
+    const fileNameEl  = document.getElementById('file-name');
+    const errorBox    = document.getElementById('error-box');
+    const resultsEl   = document.getElementById('results');
+    const countEl     = document.getElementById('results-count');
+    const chunksEl    = document.getElementById('chunks');
+    const btnCopyAll  = document.getElementById('btn-copy-all');
+
+    const COPY_ALL_PROMPT =
+      `The list below is extracted from the original video. For the translated project, we want it to have the same scene layout throughout the video. We want to change the scene layouts (not the text) for the scenes of equivalent titles (not ID), and to do it 10 scenes at a time, not all at once.\n\n`;
+
+    let allTitles = [];
+
+    btnCopyAll.addEventListener('click', () => {
+      if (!allTitles.length) return;
+      const text = COPY_ALL_PROMPT + JSON.stringify(
+        allTitles.map(t => ({ content: t.content, layout: t.layout, isDeleted: t.isDeleted })),
+        null, 2
+      );
+      navigator.clipboard.writeText(text).then(() => {
+        btnCopyAll.textContent = 'Copied!';
+        btnCopyAll.classList.add('copied');
+        setTimeout(() => {
+          btnCopyAll.textContent = 'Copy all with prompt';
+          btnCopyAll.classList.remove('copied');
+        }, 1800);
+      });
+    });
 
     btnFetch.addEventListener('click', () => {
       const url = urlInput.value.trim();
@@ -436,6 +483,7 @@
     }
 
     function renderResults(titles) {
+      allTitles = titles;
       chunksEl.innerHTML = '';
       countEl.textContent = `${titles.length} title${titles.length !== 1 ? 's' : ''} found`;
       resultsEl.style.display = 'block';
